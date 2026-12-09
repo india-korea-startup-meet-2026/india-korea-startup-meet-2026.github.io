@@ -382,7 +382,7 @@ function draw(){
   document.documentElement.lang=key==='indian-startups'?'ko':'en';
   $('tab-kr').toggleAttribute('aria-current',false);$('tab-in').toggleAttribute('aria-current',false);
   (key==='indian-startups'?$('tab-in'):$('tab-kr')).setAttribute('aria-current','page');
-  const t=d.t, rows=d.rows, kinds=count(rows,'kind');
+  const t=d.t, rows=[...d.rows].sort((a,b)=>a.org.localeCompare(b.org,'en',{sensitivity:'base'})), kinds=count(rows,'kind');
   $('summary').innerHTML=`<b>${rows.length}</b> ${t.orgs} · <b>${rows.reduce((n,r)=>n+(r.people||[]).length,0)}</b> ${t.people}`;
   const two=kinds.length>1, scoped=rows.filter(r=>!state.kind||r.kind===state.kind), tg=count(scoped,'tags');
   // one chip row only: type when the list has several types, otherwise sector; sector moves to the dropdown
